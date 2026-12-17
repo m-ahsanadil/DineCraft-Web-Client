@@ -36,21 +36,6 @@ export default function Item({ item }) {
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="rounded-3xl"
           />
-          {item.discountedLabel ? (
-            <span
-              style={{ transform: "skewX(-20deg)" }}
-              className="discount-tag absolute z-10 top-2 right-3 md:right-4 lg:top-3 lg:right-5 p-1 bg-yellow-400 text-black font-bold md:font-bold lg:font-bold animate-pulse text-xs md:text-base"
-            >
-              {item.discountedLabel} OFF
-            </span>
-          ) : (
-            <span
-              style={{ transform: "skewX(-20deg)" }}
-              className="discount-tag absolute z-10 top-2 right-3 md:right-4 lg:top-3 lg:right-5 p-1 bg-yellow-400 text-black font-bold md:font-bold lg:font-bold animate-pulse text-xs md:text-base"
-            >
-              50 OFF
-            </span>
-          )}
         </div>
         <div className="flex-grow flex flex-col justify-between gap-4 text-xs md:text-base w-full md:w-full lg:w-full z-0 pb-3 px-2 lg:px-4">
           <div className="mt-4 md:mt-4">
@@ -63,20 +48,7 @@ export default function Item({ item }) {
           </div>
 
           <div className="font-extrabold">
-            <div className="flex flex-wrap ml-1 text-xs md:text-lg mb-1">
-              <p className="text-black pr-1">From</p>
-              <p className="text-red-600 pr-1">
-                <del className="">
-                  Rs.
-                  {item.discountedPrice ? (
-                    <span className="">{item.discountedPrice}</span>
-                  ) : (
-                    <span className="">900</span>
-                  )}
-                </del>
-              </p>
-              <p className="text-green-700">Rs.{item.price}</p>
-            </div>
+            <p className="ml-1 mb-1 text-xs md:text-lg text-black">Rs.{item.price}</p>
             <button
               type="button"
               className="addcart w-full cursor-pointer flex justify-center items-center mx-auto bg-red-600 rounded-md py-1 lg:py-2"
