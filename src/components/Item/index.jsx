@@ -65,9 +65,14 @@ export default function Item({ item, index = 0 }) {
         </div>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
           <p className="text-lg font-bold text-ink-900">{formatRs(item.price)}</p>
-          <button type="button" onClick={handleAdd} className="btn btn-primary px-4 py-2 text-sm">
+          <button
+            type="button"
+            onClick={handleAdd}
+            aria-label={`Add to cart: ${item.name}`}
+            className="btn btn-primary px-4 py-2 text-sm"
+          >
             {justAdded ? <CheckIcon /> : <PlusIcon />}
-            Add to cart<span className="sr-only">: {item.name}</span>
+            Add to cart
           </button>
         </div>
       </div>

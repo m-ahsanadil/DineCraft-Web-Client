@@ -119,8 +119,8 @@ export default function ItemList() {
         {visibleGroups.map((group) => (
           <section key={group.id} aria-labelledby={`group-${group.id}`}>
             <h3 id={`group-${group.id}`} className="mb-4 font-display capitalize text-2xl font-semibold text-ink-900">
-              {group.name}
-              <span className="ml-2 font-sans text-sm font-medium normal-case text-ink-700">
+              {group.name}{" "}
+              <span className="ml-1 font-sans text-sm font-medium normal-case text-ink-700">
                 {group.items.length} {group.items.length === 1 ? "dish" : "dishes"}
               </span>
             </h3>
