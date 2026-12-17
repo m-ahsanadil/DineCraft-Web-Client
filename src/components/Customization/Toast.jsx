@@ -5,9 +5,10 @@ const ToastContext = createContext(() => {});
 const TOAST_MS = 2600;
 
 // One polite live region for the whole page. It is always in the DOM, so
-// screen readers announce each new message; the visible toast fades and
-// rises in with the shared motion tokens. A new message replaces the old
-// one (last intent wins) and restarts the timer.
+// screen readers announce each new message; the visible toast fades in
+// with the shared motion tokens. A new message replaces the old one (last
+// intent wins) and restarts the timer. It sits under the header, so it
+// never covers the cart drawer's checkout button.
 export function ToastProvider({ children }) {
   const [toast, setToast] = useState(null);
   const timer = useRef(null);
@@ -27,12 +28,12 @@ export function ToastProvider({ children }) {
         role="status"
         aria-live="polite"
         aria-atomic="true"
-        className="pointer-events-none fixed inset-x-0 bottom-4 z-[1100] flex justify-center px-4"
+        className="pointer-events-none fixed inset-x-0 top-[4.75rem] z-[1100] flex justify-center px-4 md:top-[5.25rem]"
       >
         {toast && (
           <p
             key={toast.key}
-            className={`motion-rise flex max-w-md items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-lift ${
+            className={`motion-fade flex max-w-md items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-lift ${
               toast.tone === "error" ? "bg-danger-50 text-danger-900" : "bg-ink-900 text-white"
             }`}
           >
