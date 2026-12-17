@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { createOrdersData } from "@/src/routes/apiRequests";
@@ -7,10 +7,12 @@ import Loader from "../Customization/Loader";
 import { BrandLogo, ResponseMessage, SafeImage } from "../Customization";
 import {
   clearCart,
+  deleteCartItem,
   selectCartItems,
   selectTotalAmountItems,
 } from "@/src/redux/slices/cartSlice";
 import { validateCheckout } from "@/src/lib/checkoutValidation";
+import { newIdempotencyKey, unavailableLines } from "@/src/lib/orderAttempt";
 import PaymentMethodPicker from "./PaymentMethodPicker";
 
 // Shown before ordering only; the API computes and returns the real total.
@@ -66,6 +68,17 @@ export default function CustomerCheckout() {
   const [submitting, setSubmitting] = useState(false);
   const [placedOrder, setPlacedOrder] = useState(null);
   const [toast, setToast] = useState(null);
+  const [unavailable, setUnavailable] = useState([]);
+  // Set synchronously, so a second submit in the same tick (double Enter or
+  // click) is ignored before React re-renders with `submitting`.
+  const inFlight = useRef(false);
+  // One Idempotency-Key per checkout attempt: kept for retries of the same
+  // cart, replaced after a successful order or any cart change.
+  const attemptKey = useRef(null);
+
+  useEffect(() => {
+    attemptKey.current = null;
+  }, [cartItems]);
 
   const clearFieldError = (field) =>
     setFieldErrors((errors) => {
@@ -87,8 +100,9 @@ export default function CustomerCheckout() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (submitting) return;
+    if (inFlight.current) return;
     setSubmitError("");
+    setUnavailable([]);
 
     if (cartItems.length === 0) {
       setSubmitError("Your cart is empty. Add items before placing an order.");
@@ -104,25 +118,56 @@ export default function CustomerCheckout() {
       return;
     }
 
+    inFlight.current = true;
     setSubmitting(true);
+    attemptKey.current ??= newIdempotencyKey();
+    const submittedLines = cartItems;
     try {
       const trimmed = Object.fromEntries(
         Object.entries(customer).map(([key, value]) => [key, value.trim()])
       );
-      const response = await createOrdersData({
-        customer: trimmed,
-        items: cartItems.map((item) => ({ itemId: item._id, quantity: item.quantity })),
-        paymentMethod,
-        title,
-      });
+      const response = await createOrdersData(
+        {
+          customer: trimmed,
+          items: submittedLines.map((item) => ({ itemId: item._id, quantity: item.quantity })),
+          paymentMethod,
+          title,
+        },
+        { idempotencyKey: attemptKey.current }
+      );
+      attemptKey.current = null;
       setPlacedOrder(response.data);
       dispatch(clearCart());
       setCustomer(EMPTY_CUSTOMER);
     } catch (error) {
-      setSubmitError(apiErrorMessage(error));
+      const gone = unavailableLines(error, submittedLines);
+      if (gone.length > 0) {
+        setUnavailable(gone);
+        setSubmitError(
+          `${gone.map((line) => line.name).join(", ")} ${gone.length === 1 ? "is" : "are"} no longer on the menu. Remove ${gone.length === 1 ? "it" : "them"} to place your order.`
+        );
+      } else if (error?.response?.status === 409) {
+        // The key of this attempt was already used for an order with other
+        // details (e.g. a lost response, then the address was edited). A new
+        // key lets a deliberate second press place this order.
+        attemptKey.current = null;
+        setSubmitError(
+          "An order from this checkout may already have been placed with different details. Check with the restaurant before ordering again; press Place order again only if you want a second order."
+        );
+      } else {
+        setSubmitError(apiErrorMessage(error));
+      }
     } finally {
+      inFlight.current = false;
       setSubmitting(false);
     }
+  };
+
+  const handleRemoveUnavailable = (line) => {
+    dispatch(deleteCartItem(line._id));
+    const rest = unavailable.filter((other) => other._id !== line._id);
+    setUnavailable(rest);
+    if (rest.length === 0) setSubmitError("");
   };
 
   const handleClearOrder = () => {
@@ -287,9 +332,19 @@ export default function CustomerCheckout() {
                 </dl>
 
                 {submitError && (
-                  <p role="alert" className="mb-4 rounded-md bg-red-100 px-3 py-2 text-red-800">
-                    {submitError}
-                  </p>
+                  <div role="alert" className="mb-4 rounded-md bg-red-100 px-3 py-2 text-red-800">
+                    <p>{submitError}</p>
+                    {unavailable.map((line) => (
+                      <button
+                        key={line._id}
+                        type="button"
+                        className="mt-2 block font-bold underline"
+                        onClick={() => handleRemoveUnavailable(line)}
+                      >
+                        Remove {line.name} from my order
+                      </button>
+                    ))}
+                  </div>
                 )}
 
                 <button

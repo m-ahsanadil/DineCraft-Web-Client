@@ -3,8 +3,11 @@ import { createOrders, getCategories, getItems } from "./apis";
 import axios from "axios";
 
 // Orders
-export const createOrdersData = async (orderData) => {
-  const request = () => axios.post(createOrders, orderData);
+// idempotencyKey identifies one checkout attempt (see src/lib/orderAttempt.js);
+// the API needs to allow the Idempotency-Key header in CORS.
+export const createOrdersData = async (orderData, { idempotencyKey } = {}) => {
+  const config = idempotencyKey ? { headers: { "Idempotency-Key": idempotencyKey } } : undefined;
+  const request = () => axios.post(createOrders, orderData, config);
   return handleRequest(request);
 };
 
