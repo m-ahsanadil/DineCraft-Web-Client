@@ -430,13 +430,15 @@ function ShieldIcon() {
   );
 }
 
-// Shows the order exactly as the API stored it (server-side prices). Focus
-// moves to the heading, so keyboard and screen-reader users land on the
-// result; the check mark draws once (instant with reduced motion).
+// Shows the order exactly as the API stored it (server-side prices). The
+// view starts at the top and focus moves to the heading, so keyboard and
+// screen-reader users land on the result; the check mark draws once
+// (instant with reduced motion).
 function OrderConfirmation({ order }) {
   const headingRef = useRef(null);
   useEffect(() => {
-    headingRef.current?.focus();
+    window.scrollTo(0, 0);
+    headingRef.current?.focus({ preventScroll: true });
   }, []);
 
   return (
