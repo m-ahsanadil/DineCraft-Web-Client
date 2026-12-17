@@ -1,26 +1,20 @@
 "use client";
-import { React, useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { useDispatch, useSelector } from "react-redux";
-import { addToCart, selectCartItems } from "@/src/redux/slices/cartSlice";
-import ResponseMessage from "../Customization/responseMessage";
+import { useDispatch } from "react-redux";
+import { addToCart } from "@/src/redux/slices/cartSlice";
+import { useToast } from "../Customization/Toast";
 import SafeImage from "../Customization/SafeImage";
 
 export default function Item({ item }) {
   const dispatch = useDispatch();
-  const cartItems = useSelector(selectCartItems);
-  const [showItemAdded, setShowItemAdded] = useState(false);
+  const toast = useToast();
 
   const handleAddToCart = (item) => {
     dispatch(addToCart(item));
   };
 
-  const handleShowMessage = () => {
-    setShowItemAdded(true);
-    setTimeout(() => {
-      setShowItemAdded(false);
-    }, 2000);
-  };
+  const handleShowMessage = () => toast(`${item.name} added to your cart`);
 
   return (
     <>
@@ -71,11 +65,6 @@ export default function Item({ item }) {
           </div>
         </div>
       </article>
-      <>
-        {showItemAdded && cartItems.length > 0 && (
-          <ResponseMessage message="Item added to Cart" />
-        )}
-      </>
     </>
   );
 }

@@ -40,7 +40,7 @@ export default function ItemList() {
   return (
     <>
       <Search setSearchItem={setSearchItem} />
-      <main className="flex flex-col items-center mb-36">
+      <div className="flex flex-col items-center mb-36">
         <div className="max-w-5xl px-6">
           {/* pizza item cart selection */}
           {loading ? (
@@ -57,7 +57,7 @@ export default function ItemList() {
             </div>
           )}
         </div>
-      </main>
+      </div>
     </>
   );
 }

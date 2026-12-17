@@ -1,25 +1,25 @@
-import React from "react";
+import { forwardRef } from "react";
 
-export default function CloseButton() {
+// Round icon button; `label` is its accessible name (e.g. "Close cart").
+const CloseButton = forwardRef(function CloseButton({ label, onClick }, ref) {
   return (
-    <>
-      <div className="text-white cursor-pointer bg-zinc-300 hover:bg-gray-200 hover:text-gray-900 rounded-full text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white">
-        <svg
-          className="w-3 h-3"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 14 14"
-        >
-          <path
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
-          />
-        </svg>
-      </div>
-    </>
+    <button
+      ref={ref}
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-700 transition-colors duration-micro ease-warm-out hover:bg-cream-100 hover:text-ink-900"
+    >
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 14 14" fill="none">
+        <path
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeWidth="2"
+          d="m1 1 12 12M13 1 1 13"
+        />
+      </svg>
+    </button>
   );
-}
+});
+
+export default CloseButton;

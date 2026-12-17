@@ -96,6 +96,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
+  /* Confirms a count change (cart badge): a short micro-interaction. */
+  .motion-bump {
+    animation: dc-bump var(--motion-micro) var(--ease-out);
+  }
   .skeleton {
     @apply bg-cream-200;
     animation: dc-pulse 1.1s var(--ease-in-out) infinite alternate;
@@ -117,6 +121,11 @@
   from {
     opacity: 0;
     transform: rotate(-10deg) scale(0.96);
+  }
+}
+@keyframes dc-bump {
+  from {
+    transform: scale(1.2);
   }
 }
 @keyframes dc-pulse {

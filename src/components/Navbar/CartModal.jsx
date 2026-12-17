@@ -1,8 +1,10 @@
 "use client";
-import { React, useEffect } from "react";
-import { CloseButton, SafeImage } from "../Customization";
-import Image from "next/image";
+import { useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useDispatch, useSelector } from "react-redux";
+import { CloseButton, SafeImage } from "../Customization";
+import useDialog from "../Customization/useDialog";
 import {
   selectCartItems,
   increaseQuantity,
@@ -11,183 +13,163 @@ import {
   selectTotalAmountItems,
   MAX_QUANTITY,
 } from "@/src/redux/slices/cartSlice";
-import { useRouter } from "next/navigation";
+import { formatRs, lineTotal } from "@/src/lib/format";
 
+// Cart drawer: slides in from the right edge (the cart button's side) and
+// back out. It stays mounted so the exit can animate, but while closed it is
+// invisible and inert, so nothing inside can be focused or clicked.
 export default function CartModal({ isCartOpen, closeCart }) {
   const dispatch = useDispatch();
-  const cartItem = useSelector(selectCartItems);
-  const totalAmountItems = useSelector(selectTotalAmountItems);
-  const grandTotal = totalAmountItems;
-  const router = useRouter();
-  const handleClick = () => {
-    router.push("customercheckout");
-  };
+  const cartItems = useSelector(selectCartItems);
+  const subtotal = useSelector(selectTotalAmountItems);
+  const pathname = usePathname();
+  const panelRef = useRef(null);
+  const closeRef = useRef(null);
 
-  useEffect(() => {
-    if (isCartOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isCartOpen]);
-
-  const handleDecrease = (itemId) => {
-    dispatch(decreaseQuantity(itemId));
-  };
-
-  const handleIncrease = (itemId) => {
-    dispatch(increaseQuantity(itemId));
-  };
+  useDialog({ open: isCartOpen, onClose: closeCart, panelRef, initialFocusRef: closeRef });
 
   // The confirm dialog lives here, not in the reducer; cancelling changes
   // nothing.
-  const handleDelete = (itemId) => {
-    if (window.confirm("Remove this item from your cart?")) {
-      dispatch(deleteCartItem(itemId));
+  const handleDelete = (item) => {
+    if (window.confirm(`Remove ${item.name} from your cart?`)) {
+      dispatch(deleteCartItem(item._id));
     }
   };
 
+  const itemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
-    <>
-      {isCartOpen && (
-        <div className="fixed flex justify-end top-0 left-0 w-full md:w-full h-full z-[1055] overflow-x-hidden overflow-y-hidden outline-none transition-opacity ease-in-out duration-300 delay-150 cart-animation">
-          {/* Background Overlay */}
-          <div
-            className="absolute w-full h-full bg-[rgba(0,0,0,0.7)]"
-            onClick={closeCart}
-          />
-          {/* <!-- Cart content --> */}
-          <div className="absolute w-[20rem] h-full bg-white lg:rounded-l-2xl shadow ">
-            {/* <!-- Cart header --> */}
-            <div className="flex items-center justify-between p-4 md:p-5 border-b rounded-t ">
-              <h3 className="text-xl font-semibold text-gray-900">Your Cart</h3>
-              <div onClick={closeCart}>
-                <CloseButton />
-              </div>
-            </div>
-            {/* <!-- Cart Item Names with Price and description --> */}
-            <div className="flex flex-col justify-between p-4 h-full">
-              <div className="overflow-y-auto">
-                {cartItem.map((item) => (
-                  <div className="border-b mt-2 pr-2" key={item._id}>
-                    <div className="flex justify-between">
-                      <div className="flex space-x-3 items-center">
-                        <div className="">
-                          <SafeImage
-                            src={item.imageUrl}
-                            width={100}
-                            height={100}
-                            alt={item.name}
-                            className="w-12 h-12 rounded-lg"
-                            priority
-                          />
-                        </div>
-                        <div className="Flash Deal name font-semibold">
-                          {item.name}
-                        </div>
-                      </div>
-                      <div className="Price and add button">
-                        <div className="Rs-899 font-light flex justify-end">
-                          Rs. {item.price}
-                        </div>
-                        <div className="del and add button flex space-x-4 items-center m-1">
-                          <div>
-                            {item.quantity === 1 ? (
-                              <button
-                                type="button"
-                                aria-label={`Remove ${item.name}`}
-                                onClick={() => handleDelete(item._id)}
-                                className="rounded-full bg-gray-100 p-[6px] cursor-pointer hover:bg-red-600 hover:text-white"
-                              >
-                                <TrashIcon />
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                aria-label={`One less ${item.name}`}
-                                onClick={() => handleDecrease(item._id)}
-                                className="rounded-full bg-gray-100 p-[6px] cursor-pointer hover:bg-red-600 hover:text-white"
-                              >
-                                <MinusIcon />
-                              </button>
-                            )}
-                          </div>
+    <div
+      className={`fixed inset-0 z-[1055] ${isCartOpen ? "visible" : "invisible"}`}
+      style={{ transition: `visibility 0s linear ${isCartOpen ? "0s" : "var(--motion-exit)"}` }}
+      {...(isCartOpen ? {} : { inert: "" })}
+    >
+      <div
+        aria-hidden="true"
+        onClick={closeCart}
+        className={`absolute inset-0 bg-ink-900/50 transition-opacity ${
+          isCartOpen ? "opacity-100 duration-element ease-warm-out" : "opacity-0 duration-exit ease-warm-in"
+        }`}
+      />
+      <section
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-heading"
+        tabIndex={-1}
+        className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-cream-50 shadow-lift transition-transform sm:rounded-l-2xl ${
+          isCartOpen ? "translate-x-0 duration-element ease-warm-out" : "translate-x-full duration-exit ease-warm-in"
+        }`}
+      >
+        <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
+          <h2 id="cart-heading" className="font-display text-2xl font-semibold">
+            Your cart
+            {itemCount > 0 && (
+              <span className="ml-2 align-middle font-sans text-sm font-medium text-ink-700">
+                {itemCount} {itemCount === 1 ? "item" : "items"}
+              </span>
+            )}
+          </h2>
+          <CloseButton ref={closeRef} label="Close cart" onClick={closeCart} />
+        </header>
 
-                          <div className="text-lg">{item.quantity}</div>
-                          <div>
-                            <div>
-                              <button
-                                type="button"
-                                aria-label={`One more ${item.name}`}
-                                onClick={() => handleIncrease(item._id)}
-                                disabled={item.quantity >= MAX_QUANTITY}
-                                className="rounded-full bg-gray-100 p-[6px] cursor-pointer hover:bg-red-600 hover:text-white"
-                              >
-                                <PlusIcon />
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              {cartItem.length === 0 ? (
-                <div className="text-red-600 flex absolute font-extrabold text-2xl text-center items-center top-[45%] right-0 pr-14">
-                  Your Cart is Empty
-                </div>
-              ) : (
-                <div className="bottom-0 sticky pb-4 bg-white border-t-black">
-                  <div className="total of items mt-5">
-                    <div className="flex justify-between font-light">
-                      <div>Total</div>
-                      <div>Rs.{totalAmountItems}</div>
-                    </div>
-                    <div className="flex justify-between font-semibold">
-                      <div>Grand Total</div>
-                      <div>Rs. {grandTotal}</div>
-                    </div>
-                  </div>
-
-                  <div className="bg-red-700 cursor-pointer rounded-md">
-                    <button
-                      className=" cursor-pointer px-4 flex justify-center items-center bg-red-700 h-12 rounded-md flex-grow-1"
-                      onClick={handleClick}
-                    >
-                      <div className="text-white pl-16 font-bold">Checkout</div>
-                      <div className="absolute flex right-0 mr-6">
-                        <Image
-                          src="/assets/checkout.png"
-                          alt=""
-                          width={50}
-                          height={50}
-                          className="h-9 w-9 rounded-full bg-white "
-                        />
-                      </div>
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+        {cartItems.length === 0 ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
+            <EmptyBagIcon />
+            <p className="font-display text-xl font-semibold">Your cart is empty</p>
+            <p className="text-ink-700">Pick something warm from the menu to get started.</p>
+            <button type="button" className="btn btn-primary mt-2" onClick={closeCart}>
+              Browse the menu
+            </button>
           </div>
-        </div>
-      )}
-    </>
+        ) : (
+          <>
+            <ul className="flex-1 divide-y divide-line overflow-y-auto px-5" aria-label="Items in your cart">
+              {cartItems.map((item) => (
+                <li key={item._id} className="flex gap-3 py-4">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl">
+                    <SafeImage src={item.imageUrl} alt="" fill sizes="64px" className="object-cover" />
+                  </div>
+                  <div className="flex min-w-0 flex-1 flex-col gap-2">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="font-semibold leading-snug">{item.name}</p>
+                      <p className="shrink-0 font-semibold">{formatRs(lineTotal(item.price, item.quantity))}</p>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-sm text-ink-700">{formatRs(item.price)} each</p>
+                      <div className="flex items-center gap-1 rounded-full border border-ink-500 bg-white p-0.5">
+                        {item.quantity === 1 ? (
+                          <StepButton label={`Remove ${item.name}`} onClick={() => handleDelete(item)}>
+                            <TrashIcon />
+                          </StepButton>
+                        ) : (
+                          <StepButton
+                            label={`One less ${item.name}`}
+                            onClick={() => dispatch(decreaseQuantity(item._id))}
+                          >
+                            <MinusIcon />
+                          </StepButton>
+                        )}
+                        <span className="min-w-[1.75rem] text-center font-semibold tabular-nums" aria-live="polite">
+                          <span className="sr-only">Quantity </span>
+                          {item.quantity}
+                        </span>
+                        <StepButton
+                          label={`One more ${item.name}`}
+                          onClick={() => dispatch(increaseQuantity(item._id))}
+                          disabled={item.quantity >= MAX_QUANTITY}
+                        >
+                          <PlusIcon />
+                        </StepButton>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <footer className="border-t border-line bg-white px-5 pb-5 pt-4">
+              <dl className="flex items-baseline justify-between">
+                <dt className="font-semibold">Subtotal</dt>
+                <dd className="text-xl font-bold">{formatRs(subtotal)}</dd>
+              </dl>
+              <p className="mt-1 text-sm text-ink-700">The delivery fee is added at checkout.</p>
+              <Link
+                href="/customercheckout"
+                onClick={pathname === "/customercheckout" ? closeCart : undefined}
+                className="btn btn-primary mt-4 w-full text-lg"
+              >
+                Go to checkout
+              </Link>
+            </footer>
+          </>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function StepButton({ label, onClick, disabled, children }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      disabled={disabled}
+      className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-900 transition-colors duration-micro ease-warm-out hover:bg-tomato-50 hover:text-tomato-700 disabled:cursor-not-allowed disabled:opacity-40"
+    >
+      {children}
+    </button>
   );
 }
 
 const iconProps = {
   "aria-hidden": true,
-  width: 12,
-  height: 12,
+  width: 16,
+  height: 16,
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 2.5,
+  strokeWidth: 2.2,
   strokeLinecap: "round",
   strokeLinejoin: "round",
 };
@@ -212,6 +194,16 @@ function PlusIcon() {
   return (
     <svg {...iconProps}>
       <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
+function EmptyBagIcon() {
+  return (
+    <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72" fill="none">
+      <circle cx="36" cy="36" r="36" fill="#FBEEDC" />
+      <path d="M22 28h28l-2.5 24a3 3 0 0 1-3 2.7H27.5a3 3 0 0 1-3-2.7z" fill="#FFF8EF" stroke="#B8321C" strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M29 28v-3a7 7 0 0 1 14 0v3" stroke="#B8321C" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
