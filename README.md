@@ -8,17 +8,20 @@ where guests browse the menu, build a cart and place a delivery order.
 
 - Menu loaded from the DineCraft API
 - Search menu items by name
-- Cart with quantity controls and running total (Redux Toolkit)
-- Checkout form for delivery details (name, e-mail, phone, address, city,
-  postal code)
-- Order placement: the customer details and cart items are sent to the API,
-  where staff see them in the admin panel
+- Cart with quantity controls (1-50 per item) and running total (Redux
+  Toolkit); the cart is kept in sessionStorage, so a reload keeps it
+- Checkout form for delivery details (title, name, e-mail, phone, address,
+  city, postal code) and payment method (cash or card on delivery), with
+  field-level validation
+- Order placement in one request to the API; the API computes prices,
+  delivery fee and total, and the confirmation shows the order number and
+  the server total
 - Responsive layout built with Tailwind CSS
 
 ## Tech stack
 
 - [Next.js](https://nextjs.org/) 14 (App Router) and React 18
-- [Redux Toolkit](https://redux-toolkit.js.org/) and React Context for state
+- [Redux Toolkit](https://redux-toolkit.js.org/) for state
 - [Axios](https://axios-http.com/) for API calls
 - [Tailwind CSS](https://tailwindcss.com/) for styling
 
@@ -33,15 +36,31 @@ where guests browse the menu, build a cart and place a delivery order.
    ```bash
    npm ci
    ```
-3. Start the development server:
+3. Copy `.env.example` to `.env.local` and adjust the values (see below).
+4. Start the development server:
    ```bash
    npm run dev
    ```
-4. Open <http://localhost:3000>.
+5. Open <http://localhost:3000>.
 
 Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 
-The API base URL is set in `src/routes/apis.js`.
+## Configuration
+
+All variables are read at build time (`NEXT_PUBLIC_*`); see `.env.example`.
+
+- `NEXT_PUBLIC_API_BASE_URL`: the DineCraft API, e.g.
+  `https://<your-api-host>/api/v1`. Defaults to `http://localhost:4000/api/v1`
+  for development; **every deployment must set it** to the new API URL.
+  The API must list this site's origin in its `CORS_ORIGIN`.
+- `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`: menu images are shown only from
+  `https://res.cloudinary.com/<cloud name>/image/upload/...`. Any other image
+  URL, or an image that fails to load, shows a placeholder.
+- `NEXT_PUBLIC_DELIVERY_FEE`: fee shown before ordering (default 150). The
+  API decides the real fee and total.
+
+The site and the API must be deployed together: this version sends the
+customer details inside `POST /orders`.
 
 ## Related parts
 
