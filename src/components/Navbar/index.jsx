@@ -3,6 +3,7 @@ import { React, useState } from "react";
 import Image from "next/legacy/image";
 import Link from "next/link";
 import { CartModal } from "..";
+import { BrandLogo } from "../Customization";
 import { useSelector } from "react-redux";
 import { selectCartItems } from "@/src/redux/slices/cartSlice";
 
@@ -24,16 +25,10 @@ export default function Navbar() {
           <CartModal isCartOpen={isCartOpen} closeCart={closeCart} />
         </div>
         <div className="">
-          {/* california logo */}
+          {/* DineCraft logo */}
           <div className="flex items-center px-4 py-2 h-14 md:justify-center lg:justify-center lg:h-16">
             <div className="relative z-10 w-16 aspect-square  md:w-20 lg:bg-white lg:rounded-full lg:mb-[-3.5rem] lg:w-24 lg:border-b-2">
-              <Image
-                src="https://www.californiapizza.com.pk/_next/image?url=https%3A%2F%2Fconsole.indolj.io%2Fupload%2F1658409985-Logo-california.png&w=128&q=75"
-                alt="California Pizza Logo"
-                width={10}
-                height={10}
-                sizes="(max-width: 768px) 100vw, 100vw"
-              />
+              <BrandLogo />
             </div>
           </div>
           {/* phone number */}

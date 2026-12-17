@@ -1,11 +1,10 @@
 "use client";
 import { createCustomerData, createOrdersData } from "@/src/routes/apiRequests";
 import Image from "next/image";
-import Image1 from "next/legacy/image";
 import { useContext, useEffect, useState } from "react";
 import { OrderContext } from "../Navbar/cartContext";
 import Loader from "../Customization/Loader";
-import { ResponseMessage } from "../Customization";
+import { BrandLogo, ResponseMessage } from "../Customization";
 import { useRouter } from "next/navigation";
 import {
   clearCart,
@@ -161,16 +160,10 @@ export default function CustomerCheckout() {
   return (
     <>
       <nav className="relative w-full bg-[#fbfbff]">
-        {/* california logo */}
+        {/* DineCraft logo */}
         <div className="flex items-center px-4 py-2 h-14 md:justify-center lg:justify-center lg:h-16">
           <div className="relative z-10 w-16 aspect-square  md:w-20 lg:bg-[#fbfbff] lg:rounded-full lg:mb-[-3.5rem] lg:w-24 lg:border-b-2">
-            <Image1
-              src="https://www.californiapizza.com.pk/_next/image?url=https%3A%2F%2Fconsole.indolj.io%2Fupload%2F1658409985-Logo-california.png&w=128&q=75"
-              alt="California Pizza Logo"
-              width={10}
-              height={10}
-              sizes="(max-width: 768px) 100vw, 100vw"
-            />
+            <BrandLogo />
           </div>
         </div>
         {/* phone number */}
@@ -189,22 +182,6 @@ export default function CustomerCheckout() {
           </Link>
         </div>
       </nav>
-      {/* california logo */}
-      {/* <div className="flex items-center px-4 py-2 h-4 md:justify-center lg:justify-center lg:h-16">
-        <div className="relative z-10 w-16 aspect-square  md:w-20 lg:bg-white lg:rounded-full lg:mb-[-3.5rem] lg:w-24 lg:border-b-2">
-              <Image
-                src="/assets/california-logo.webp"
-                alt="California Pizza Logo"
-                // // fill
-                width={10}
-                height={10}
-                // layout="fill"
-                // layout="responsive"
-                // objectFit="cover"
-                sizes="(max-width: 768px) 100vw, 100vw"
-              />
-            </div>
-      </div> */}
       <div className="container mx-auto px-4 py-8 pt-3 md:pt-7 lg:pt-20">
         <div className="flex flex-col md:flex-row justify-between gap-3">
           {/* Order Summary Section */}
