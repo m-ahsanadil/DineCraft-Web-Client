@@ -36,6 +36,12 @@ export default function useDialog({ open, onClose, panelRef, initialFocusRef }) 
       }
       const first = items[0];
       const last = items[items.length - 1];
+      // Focus may have left the panel (e.g. to the page body): bring it back.
+      if (!panel.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
       if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
         event.preventDefault();
         last.focus();
