@@ -35,20 +35,21 @@ export default function Navbar() {
               onClick={() => setIsCartOpen(true)}
               aria-haspopup="dialog"
               aria-expanded={isCartOpen}
-              aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
               className="btn btn-secondary relative pl-4 pr-3"
             >
               <CartIcon />
+              {/* Name read out: "Cart, 3 items" (visible text plus hidden words). */}
               <span>Cart</span>
+              <span className="sr-only">,</span>
               <span
                 key={count}
-                aria-hidden="true"
                 className={`motion-bump inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-full px-1.5 text-xs font-bold ${
                   count > 0 ? "bg-tomato-600 text-white" : "bg-cream-100 text-ink-700"
                 }`}
               >
                 {count}
               </span>
+              <span className="sr-only">{count === 1 ? "item" : "items"}</span>
             </button>
           </nav>
         </div>
