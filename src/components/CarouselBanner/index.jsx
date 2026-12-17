@@ -1,62 +1,54 @@
 "use client";
-import React, { Component } from "react";
-import Image from "next/image";
+import React from "react";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 
-class CarouselBanner extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      Banner: [
-        {
-          id: 1,
-          img: "https://californiapizza.com.pk/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fimages%2F1685616864-Friendship-feast-web-banner.jpg&w=1920&q=75",
-        },
-        {
-          id: 2,
-          img: "https://californiapizza.com.pk/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fimages%2F1696237013-sundae-banner.jpg&w=1920&q=75",
-        },
-        {
-          id: 3,
-          img: "https://californiapizza.com.pk/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fimages%2F1682080604-Crazy-Deals-web.jpg&w=1920&q=75",
-        },
-        {
-          id: 4,
-          img: "https://californiapizza.com.pk/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fimages%2F1696237013-sundae-banner.jpg&w=1920&q=75",
-        },
-        {
-          id: 5,
-          img: "https://californiapizza.com.pk/_next/image?url=https%3A%2F%2Fassets.indolj.io%2Fimages%2F1691502249-Mascot-Web-Banner-(1).jpg&w=1920&q=75",
-        },
-      ],
-    };
-  }
+// Self-made promo slides (CSS and text only, no third-party artwork).
+// Phase 3 replaces them with the new design.
+const SLIDES = [
+  {
+    id: "fresh",
+    title: "Baked fresh for every order",
+    text: "Your pizza goes into the oven when you order, not before.",
+    className: "from-red-700 via-red-600 to-orange-500",
+  },
+  {
+    id: "pay",
+    title: "Pay cash or card on delivery",
+    text: "Pick your payment method at checkout. No account needed.",
+    className: "from-amber-500 via-orange-500 to-red-600",
+  },
+  {
+    id: "menu",
+    title: "Find your favourite fast",
+    text: "Search the menu by name and build your order in a few taps.",
+    className: "from-gray-900 via-gray-800 to-red-700",
+  },
+];
 
-  render() {
-    return (
-      <div>
-        <Carousel
-          showThumbs={false}
-          dynamicHeight={true}
-          infiniteLoop={false}
-          interval={1000}
-        >
-          {this.state.Banner.map((slider) => (
-            <div key={slider.id}>
-              <Image
-                src={slider.img}
-                width={1920}
-                height={500}
-                alt="banner image"
-                priority
-              />
-            </div>
-          ))}
-        </Carousel>
-      </div>
-    );
-  }
+export default function CarouselBanner() {
+  return (
+    <section aria-label="Promotions">
+      <Carousel
+        showThumbs={false}
+        showStatus={false}
+        infiniteLoop
+        autoPlay={false}
+        swipeable
+        emulateTouch
+      >
+        {SLIDES.map((slide) => (
+          <div
+            key={slide.id}
+            className={`flex h-48 md:h-64 lg:h-80 flex-col items-center justify-center gap-3 bg-gradient-to-r px-8 text-center text-white ${slide.className}`}
+          >
+            <h2 className="text-2xl md:text-4xl lg:text-5xl font-extrabold tracking-tight">
+              {slide.title}
+            </h2>
+            <p className="max-w-xl text-sm md:text-lg opacity-90">{slide.text}</p>
+          </div>
+        ))}
+      </Carousel>
+    </section>
+  );
 }
-
-export default CarouselBanner;
