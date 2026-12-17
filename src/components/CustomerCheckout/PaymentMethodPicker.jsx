@@ -1,37 +1,45 @@
 // Accessible payment choice: real radio buttons with visible labels and
 // inline SVG icons (no third-party logos).
 const METHODS = [
-  { value: "cash", label: "Cash on delivery", Icon: CashIcon },
-  { value: "card", label: "Card on delivery", Icon: CardIcon },
+  { value: "cash", label: "Cash on delivery", hint: "Pay the rider in cash", Icon: CashIcon },
+  { value: "card", label: "Card on delivery", hint: "The rider brings a card machine", Icon: CardIcon },
 ];
 
 export default function PaymentMethodPicker({ value, onChange, error }) {
   return (
     <fieldset aria-describedby={error ? "paymentMethod-error" : undefined}>
-      <legend className="text-sm font-medium mb-2">Payment method</legend>
-      <div className="flex flex-wrap gap-3">
-        {METHODS.map(({ value: method, label, Icon }) => (
-          <label
-            key={method}
-            className={`flex cursor-pointer items-center gap-2 rounded-md border px-4 py-2 focus-within:ring-2 focus-within:ring-blue-500 ${
-              value === method ? "border-red-600 bg-red-50" : "border-gray-300 bg-white"
-            }`}
-          >
-            <input
-              type="radio"
-              name="paymentMethod"
-              value={method}
-              checked={value === method}
-              onChange={() => onChange(method)}
-              className="accent-red-600"
-            />
-            <Icon />
-            <span>{label}</span>
-          </label>
-        ))}
+      <legend className="sr-only">Payment method</legend>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {METHODS.map(({ value: method, label, hint, Icon }) => {
+          const checked = value === method;
+          return (
+            <label
+              key={method}
+              className={`flex min-h-[56px] cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-3 transition-colors duration-micro ease-warm-out focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus ${
+                checked ? "border-tomato-600 bg-tomato-50" : "border-line bg-white hover:border-ink-500"
+              }`}
+            >
+              <input
+                type="radio"
+                name="paymentMethod"
+                value={method}
+                checked={checked}
+                onChange={() => onChange(method)}
+                className="h-5 w-5 shrink-0 accent-tomato-600"
+              />
+              <span className={checked ? "text-tomato-700" : "text-ink-700"}>
+                <Icon />
+              </span>
+              <span>
+                <span className="block font-semibold text-ink-900">{label}</span>
+                <span className="block text-sm text-ink-700">{hint}</span>
+              </span>
+            </label>
+          );
+        })}
       </div>
       {error && (
-        <p id="paymentMethod-error" className="mt-1 text-sm text-red-700">
+        <p id="paymentMethod-error" className="mt-2 text-sm font-medium text-danger-600">
           {error}
         </p>
       )}
