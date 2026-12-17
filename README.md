@@ -1,95 +1,57 @@
-# California Pizza Website Clone - Client Site
-This project is a frontend clone of the California Pizza website, designed to allow users to browse and order pizzas, view details, and complete purchases. Upon clicking the 'order place' button, the selected items are forwarded to the admin for further processing.
+# DineCraft — Customer Site
 
-## Table of Contents
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Installation](#installation)
-- [Running the Project](#running-the-project)
-- [Usage](#usage)
-  - [Client-Side](#client-side)
-- [Contributing](#contributing)
-- [License](#license)
-- [Acknowledgments](#acknowledgments)
-- [Future Implementations](#future-implementations)
+DineCraft is a restaurant ordering system made of three parts: a customer
+site, an admin panel and an API. This repository is the **customer site**,
+where guests browse the menu, build a cart and place a delivery order.
 
 ## Features
-- User roles
-  - Users can browse and order pizzas, view details, and complete purchases
-- Fully responsive design
-- Built with Next.js
-- Full validations and messages
-- State management with Redux
-- API integration
-- Custom styling with TailwindCSS
-- Utilizing Axios, the frontend communicates with the backend server, which seamlessly fetches data from the MongoDB database
-- Reusable components for better code organization and maintainability
 
-## Tech Stack
-- **Frontend**:
-  - [Next.js](https://nextjs.org/) - Version 14.0.1
-  - [React](https://reactjs.org/) - Version 18.2.0
-  - [TailwindCSS](https://tailwindcss.com/) - Latest Version
-  - [Context API](https://reactjs.org/docs/context.html) - React Context API
-  
-- **State Management**:
-  - [Redux Toolkit](https://redux-toolkit.js.org/) - Version 2.1.0
+- Menu loaded from the DineCraft API
+- Search menu items by name
+- Cart with quantity controls and running total (Redux Toolkit)
+- Checkout form for delivery details (name, e-mail, phone, address, city,
+  postal code)
+- Order placement: the customer details and cart items are sent to the API,
+  where staff see them in the admin panel
+- Responsive layout built with Tailwind CSS
 
-- **API Integration**:
-  - [Axios](https://axios-http.com/) - Version 1.6.8
+## Tech stack
 
-## Installation
+- [Next.js](https://nextjs.org/) 14 (App Router) and React 18
+- [Redux Toolkit](https://redux-toolkit.js.org/) and React Context for state
+- [Axios](https://axios-http.com/) for API calls
+- [Tailwind CSS](https://tailwindcss.com/) for styling
+
+## Getting started
+
 1. Clone the repository:
    ```bash
-   git clone https://github.com/ahsanadil9/CaliforniaPizza-Clone-Client.git
+   git clone https://github.com/m-ahsanadil/DineCraft-Web-Client.git
+   cd DineCraft-Web-Client
    ```
-2. Navigate to the project directory:
+2. Install dependencies:
    ```bash
-   cd california-pizza-clone
+   npm ci
    ```
-3. Install the dependencies:
+3. Start the development server:
    ```bash
-   npm install
+   npm run dev
+   ```
+4. Open <http://localhost:3000>.
 
-## Running the Project
-To start the development server:
-```bash
-npm run dev
-```
+Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 
-## Usage
+The API base URL is set in `src/routes/apis.js`.
 
-### Client-Side
-- Browse available pizzas.
-- Add pizzas to the cart.
-- Proceed to checkout and enter personal information and location.
-- Place the order. The order details will be sent to the admin for processing.
+## Related parts
 
-## Contributing
-1. Fork the repository.
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`).
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`).
-4. Push to the branch (`git push origin feature/AmazingFeature`).
-5. Open a Pull Request.
+- **Admin panel** — staff manage categories, menu items and incoming orders.
+- **API** — Node.js/Express service with MongoDB that serves the menu and
+  stores orders.
 
-## License
-Distributed under the MIT License. See `LICENSE` for more information.
+## Ideas for later
 
-## Acknowledgements
-The backend and admin repositories are currently in progress. You can find the repositories here:
-- [Backend Repository (Work in Progress)](https://github.com/ahsanadil9/CaliforniaPizza-Clone-Backend)
-- [Admin Repository (Work in Progress)](https://github.com/ahsanadil9/CaliforniaPizza-Clone-Admin)
-
-This project is inspired by [California Pizza](https://www.californiapizza.com).
-
-## Future Implementations
-
-- **Different Categories**: Implement functionality to display different categories of pizzas. Users can explore various categories and view items within each category.
-
-- **Advanced Search**: Enhance the search functionality to allow users to search for pizzas based on various criteria such as toppings, size, or price range.
-
-- **Reviews and Ratings**: Enable users to leave reviews and ratings for pizzas they've ordered, providing valuable feedback to other users.
-
-- **User Authentication**: Introduce user authentication and user accounts. Users can create accounts, log in, and track their order history.
-
----
+- Browse the menu by category
+- Search by toppings, size or price range
+- Reviews and ratings
+- Customer accounts with order history
