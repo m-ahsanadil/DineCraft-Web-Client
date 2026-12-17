@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test \"test/*.test.mjs\"",
+    "seed:demo": "node scripts/seed-demo.mjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.1.0",

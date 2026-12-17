@@ -1,0 +1,33 @@
+{
+  "categories": [
+    {
+      "name": "Pizza",
+      "description": "Stone-baked pizzas, made to order",
+      "image": "margherita.webp",
+      "items": [
+        { "name": "Margherita", "description": "Tomato sauce, mozzarella and fresh basil on a thin crust.", "price": 900, "image": "margherita.webp" },
+        { "name": "Veggie Garden", "description": "Spinach, mushrooms, sweet corn and peppers with mozzarella.", "price": 1100, "image": "veggie.webp" },
+        { "name": "Pepperoni", "description": "Classic pepperoni with mozzarella and oregano.", "price": 1300, "image": "pepperoni.webp" },
+        { "name": "Chicken Tikka", "description": "Chicken tikka, red onion, green chilli and a mint drizzle.", "price": 1450, "image": "tikka.webp" }
+      ]
+    },
+    {
+      "name": "Pasta",
+      "description": "Fresh pasta in house-made sauces",
+      "image": "arrabbiata.webp",
+      "items": [
+        { "name": "Penne Arrabbiata", "description": "Penne in a spicy tomato and garlic sauce with basil.", "price": 950, "image": "arrabbiata.webp" },
+        { "name": "Fettuccine Alfredo", "description": "Fettuccine in a creamy parmesan sauce with chicken.", "price": 1150, "image": "alfredo.webp" }
+      ]
+    },
+    {
+      "name": "Desserts",
+      "description": "Something sweet to finish",
+      "image": "brownie.webp",
+      "items": [
+        { "name": "Chocolate Brownie", "description": "Warm chocolate brownie with a fudge centre.", "price": 450, "image": "brownie.webp" },
+        { "name": "Basque Cheesecake", "description": "Burnt basque cheesecake with a creamy middle.", "price": 550, "image": "cheesecake.webp" }
+      ]
+    }
+  ]
+}

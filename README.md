@@ -53,6 +53,31 @@ Other scripts: `npm run build`, `npm run start`, `npm run lint`, and
 `npm test` (unit tests with Node's built-in test runner, no extra
 dependencies).
 
+## Demo menu with photos
+
+`seed/menu.json` describes a demo menu (3 categories, 8 dishes) and
+`seed/images` holds a licensed photo for each dish (see `CREDITS.md`).
+These files are not part of the site. `npm run seed:demo` uploads the
+photos through the API's admin upload route (so they land in the shop's
+Cloudinary account, which the API is configured for) and creates the
+categories and items that do not exist yet; existing names are skipped,
+so it is safe to run again.
+
+```bash
+# 1. Dry run: checks the photos and the API, changes nothing
+DINECRAFT_API_BASE_URL=https://<api-host>/api/v1 npm run seed:demo
+
+# 2. Seed for real (admin access token from POST /admin/login)
+DINECRAFT_API_BASE_URL=https://<api-host>/api/v1 \
+DINECRAFT_ADMIN_TOKEN=<admin access token> \
+npm run seed:demo -- --apply
+```
+
+- Credentials come only from the environment; the token is sent only to
+  the API and never printed. Do not put real values in files.
+- The API URL must use https (http is accepted only for localhost).
+- Run it only against the shop you mean to fill with demo dishes.
+
 ## Configuration
 
 All variables are read at build time (`NEXT_PUBLIC_*`); see `.env.example`.
@@ -94,7 +119,7 @@ text pairs meet WCAG AA, 4.5:1):
 | `ink-500` | `#7A675B` | hints, field borders | 5.1:1 on cream-50 |
 | `tomato-600` | `#B8321C` | primary buttons (white text) | 6.0:1 |
 | `tomato-700` | `#962713` | hover, accent text | 8.1:1 with white |
-| `saffron-400` | `#F2A93B` | accents, illustration | 8.0:1 with ink-900 |
+| `saffron-400` | `#F2A93B` | accents, hero photo frame | 8.0:1 with ink-900 |
 | `basil-900` on `basil-50` | `#1E4A27` / `#E6F2E4` | success | 8.8:1 |
 | `danger-600` | `#B42318` | field errors | 6.2:1 on cream-50 |
 | `danger-900` on `danger-50` | `#7A1A10` / `#FDECEA` | error panels | 9.3:1 |
@@ -115,7 +140,7 @@ at least 40 px (main buttons 44 px).
 | `--motion-micro` | 160 ms | hover, press, badge bump |
 | `--motion-element` | 280 ms | cards, drawer and dialogs entering |
 | `--motion-exit` | 200 ms | anything leaving |
-| `--motion-page` | 400 ms | the hero illustration, the confirmation check |
+| `--motion-page` | 400 ms | the hero photo settling in, the confirmation check |
 | `--motion-stagger` | 45 ms | per card in the menu grid (capped at 8) |
 | `--motion-distance` | 12 px | entrance rise |
 | `--ease-out` / `--ease-in` / `--ease-in-out` | custom cubic-beziers | entering / leaving / moving |
