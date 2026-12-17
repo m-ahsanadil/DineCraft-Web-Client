@@ -1,22 +1,30 @@
 # Credits
 
-## Images and illustrations
+## Photos
 
-All artwork in this repository is self-made for DineCraft and may be used
-with the project:
+All photos come from [Unsplash](https://unsplash.com) and are used under
+the [Unsplash License](https://unsplash.com/license) (free for commercial
+use, no permission needed; credit given here as a courtesy). They were
+resized, cropped and converted to WebP; no people, logos or brand
+packaging are shown.
 
-- Brand mark (pizza slice) — `src/components/Customization/BrandLogo.jsx`
-- Hero pizza illustration — `src/components/Hero/index.jsx`
-- Dish placeholder, empty-state and status icons — inline SVG in the
-  components that use them
-
-No photographs, stock images or third-party logos are included. Menu
-photos are uploaded by the restaurant through the admin panel and served
-from its own Cloudinary account.
+| File | Shows | Photographer | Source |
+| --- | --- | --- | --- |
+| `public/images/hero-margherita.webp` | Margherita pizza on a board (home hero) | amirali mirhashemian | <https://unsplash.com/photos/pizza-with-green-leaf-on-top-zTxiTnTag78> |
 
 If a photo is added later, record it here before committing: file path,
 source URL, photographer and licence (only licences that allow free
 commercial use without permission, e.g. the Unsplash or Pexels licence).
+
+## Illustrations
+
+Self-made for DineCraft:
+
+- Brand mark (pizza slice) — `src/components/Customization/BrandLogo.jsx`
+- Dish placeholder, empty-state and status icons — inline SVG in the
+  components that use them
+
+No stock illustrations or third-party logos are included.
 
 ## Fonts
 

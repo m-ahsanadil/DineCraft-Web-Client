@@ -125,9 +125,9 @@ visible without scripts. With `prefers-reduced-motion: reduce` every
 duration drops to near zero and loops stop.
 
 **Images:** menu photos come from the API (Cloudinary). Without an allowed
-image the card shows a designed placeholder. The hero and icons are
-self-made SVG; the repository contains no third-party photos or logos
-(see `CREDITS.md`).
+image the card shows a designed placeholder. The home hero uses a licensed
+photo from `public/images`; icons are self-made SVG. Every photo is listed
+with its source, photographer and licence in `CREDITS.md`.
 
 ## Ideas for later
 

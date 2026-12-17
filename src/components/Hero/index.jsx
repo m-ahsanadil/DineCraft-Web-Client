@@ -1,6 +1,9 @@
-// Home hero: one message, one action, one focal motion (the illustration
-// settles in once). Text enters first, in an overlapping stagger; everything
-// is CSS-only, so it shows without scripts and is instant with reduced motion.
+import Image from "next/image";
+
+// Home hero: one message, one action, one focal motion (the photo settles
+// in once). Text enters first, in an overlapping stagger; everything is
+// CSS-only, so it shows without scripts and is instant with reduced motion.
+// Photo credit: see CREDITS.md.
 const PROMISES = [
   { text: "Baked when you order", Icon: OvenIcon },
   { text: "Cash or card on delivery", Icon: WalletIcon },
@@ -42,44 +45,21 @@ export default function Hero() {
             ))}
           </ul>
         </div>
-        <div className="mx-auto w-full max-w-[18rem] sm:max-w-sm md:max-w-md" aria-hidden="true">
-          <PizzaIllustration />
+        <div className="relative mx-auto aspect-square w-full max-w-[18rem] sm:max-w-sm md:max-w-md">
+          <div aria-hidden="true" className="absolute inset-0 rounded-full bg-saffron-400/30" />
+          <div className="motion-settle absolute inset-[5%] overflow-hidden rounded-full bg-cream-200 shadow-lift">
+            <Image
+              src="/images/hero-margherita.webp"
+              alt="A freshly baked margherita pizza with basil on a wooden board"
+              fill
+              priority
+              sizes="(max-width: 640px) 288px, (max-width: 768px) 384px, 448px"
+              className="object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-// Self-made illustration (no photo or third-party artwork).
-function PizzaIllustration() {
-  const pepperoni = [
-    [140, 112], [188, 96], [226, 140], [118, 168], [170, 160], [214, 196], [150, 214], [196, 238], [108, 222], [244, 174],
-  ];
-  const basil = [
-    [160, 128, -20], [204, 122, 30], [130, 196, 10], [186, 206, -35], [232, 222, 15], [100, 150, 40],
-  ];
-  return (
-    <svg viewBox="0 0 340 340" className="h-auto w-full">
-      <circle cx="170" cy="170" r="168" fill="#F2A93B" opacity="0.28" />
-      <g className="motion-settle">
-        <circle cx="170" cy="174" r="146" fill="#2A1F1A" opacity="0.08" />
-        <circle cx="170" cy="168" r="146" fill="#D99A4E" />
-        <circle cx="170" cy="168" r="132" fill="#C2361F" />
-        <circle cx="170" cy="168" r="124" fill="#F6D27A" />
-        <path d="M86 130c20-10 30 8 50 0s34-16 54-4 40 6 58 18M80 196c22 8 40-12 62-2s42 22 68 8 38-4 52 8" stroke="#FBE7B0" strokeWidth="10" strokeLinecap="round" fill="none" opacity="0.7" />
-        {pepperoni.map(([x, y]) => (
-          <g key={`${x}-${y}`}>
-            <circle cx={x} cy={y} r="15" fill="#B8321C" />
-            <circle cx={x - 4} cy={y - 4} r="3" fill="#962713" />
-            <circle cx={x + 5} cy={y + 3} r="2.2" fill="#962713" />
-          </g>
-        ))}
-        {basil.map(([x, y, r]) => (
-          <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="9" ry="5" fill="#2F6B3A" transform={`rotate(${r} ${x} ${y})`} />
-        ))}
-        <path d="M170 168L170 44M170 168L277 230M170 168L63 230" stroke="#E9B865" strokeWidth="2" opacity="0.8" />
-      </g>
-    </svg>
   );
 }
 
