@@ -9,6 +9,7 @@ import {
   increaseQuantity,
 } from "@/src/redux/slices/cartSlice";
 import ResponseMessage from "../Customization/responseMessage";
+import SafeImage from "../Customization/SafeImage";
 
 export default function Item({ item }) {
   const dispatch = useDispatch();
@@ -35,10 +36,10 @@ export default function Item({ item }) {
         className="relative flex flex-col item-start bg-gray-100 rounded-t-3xl rounded-b-2xl max-w-sm h-full w-full"
       >
         <div className="relative aspect-square rounded-3xl lg:rounded-3xl">
-          <Image
+          <SafeImage
             fill
             src={item.imageUrl}
-            alt="Pizza Image"
+            alt={item.name}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="rounded-3xl"
           />

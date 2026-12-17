@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useContext, useEffect, useState } from "react";
 import { OrderContext } from "../Navbar/cartContext";
 import Loader from "../Customization/Loader";
-import { BrandLogo, ResponseMessage } from "../Customization";
+import { BrandLogo, ResponseMessage, SafeImage } from "../Customization";
 import { useRouter } from "next/navigation";
 import {
   clearCart,
@@ -13,6 +13,7 @@ import {
 } from "@/src/redux/slices/cartSlice";
 import { useDispatch, useSelector } from "react-redux";
 import Link from "next/link";
+import PaymentMethodPicker from "./PaymentMethodPicker";
 
 export default function CustomerCheckout() {
   const disptach = useDispatch();
@@ -357,26 +358,10 @@ export default function CustomerCheckout() {
                   Payment Information
                 </h2>
 
-                <div className="flex items-center">
-                  <Image
-                    className="h-5 mr-2"
-                    src="https://www.californiapizza.com.pk/_next/image?url=%2Fassets%2Fimg%2FCash.png&w=128&q=75"
-                    alt="Cash logo"
-                    onClick={() => handleMethodSelect("cash")}
-                    style={{ width: "7%", height: "7%" }}
-                    width={100}
-                    height={100}
-                  />
-                  <Image
-                    className="h-5 mr-2"
-                    src="https://www.californiapizza.com.pk/_next/image?url=%2Fassets%2Fimg%2FCard.png&w=128&q=75"
-                    alt="OnlinePayment logo"
-                    onClick={() => handleMethodSelect("online")}
-                    style={{ width: "17%", height: "17%" }}
-                    width={100}
-                    height={100}
-                  />
-                </div>
+                <PaymentMethodPicker
+                  value={selectedMethod}
+                  onChange={handleMethodSelect}
+                />
 
                 {selectedMethod === "cash" && (
                   <div className="mt-4">
@@ -428,11 +413,11 @@ export default function CustomerCheckout() {
                         <div className="flex justify-between mb-2">
                           <div>Image</div>
                           <div className="">
-                            <Image
+                            <SafeImage
                               src={item.imageUrl}
                               width={100}
                               height={100}
-                              alt="banner image"
+                              alt={item.name}
                               className="w-12 h-12 rounded-lg"
                               priority
                             />

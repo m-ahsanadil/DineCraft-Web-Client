@@ -1,6 +1,6 @@
 "use client";
 import { React, useEffect, useContext } from "react";
-import { CloseButton } from "../Customization";
+import { CloseButton, SafeImage } from "../Customization";
 import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -85,11 +85,11 @@ export default function CartModal({ isCartOpen, closeCart }) {
                     <div className="flex justify-between">
                       <div className="flex space-x-3 items-center">
                         <div className="">
-                          <Image
+                          <SafeImage
                             src={item.imageUrl}
                             width={100}
                             height={100}
-                            alt="banner image"
+                            alt={item.name}
                             className="w-12 h-12 rounded-lg"
                             priority
                           />
@@ -105,37 +105,37 @@ export default function CartModal({ isCartOpen, closeCart }) {
                         <div className="del and add button flex space-x-4 items-center m-1">
                           <div>
                             {item.quantity === 1 ? (
-                              <Image
-                                src="https://img.icons8.com/material-outlined/24/delete.png"
-                                alt="delete"
-                                width={24}
-                                height={24}
+                              <button
+                                type="button"
+                                aria-label={`Remove ${item.name}`}
                                 onClick={() => handleDelete(item._id)}
                                 className="rounded-full bg-gray-100 p-[6px] cursor-pointer hover:bg-red-600 hover:text-white"
-                              />
+                              >
+                                <TrashIcon />
+                              </button>
                             ) : (
-                              <Image
-                                src="https://img.icons8.com/material-outlined/24/minus.png"
-                                alt="minus"
-                                width={24}
-                                height={24}
+                              <button
+                                type="button"
+                                aria-label={`One less ${item.name}`}
                                 onClick={() => handleDecrease(item._id)}
                                 className="rounded-full bg-gray-100 p-[6px] cursor-pointer hover:bg-red-600 hover:text-white"
-                              />
+                              >
+                                <MinusIcon />
+                              </button>
                             )}
                           </div>
 
                           <div className="text-lg">{item.quantity}</div>
                           <div>
                             <div>
-                              <Image
-                                src="https://img.icons8.com/android/24/plus.png"
-                                alt="plus"
-                                width={24}
-                                height={24}
+                              <button
+                                type="button"
+                                aria-label={`One more ${item.name}`}
                                 onClick={() => handleIncrease(item._id)}
                                 className="rounded-full bg-gray-100 p-[6px] cursor-pointer hover:bg-red-600 hover:text-white"
-                              />
+                              >
+                                <PlusIcon />
+                              </button>
                             </div>
                           </div>
                         </div>
@@ -202,5 +202,41 @@ export default function CartModal({ isCartOpen, closeCart }) {
         </div>
       )}
     </>
+  );
+}
+
+const iconProps = {
+  "aria-hidden": true,
+  width: 12,
+  height: 12,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2.5,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+};
+
+function TrashIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+    </svg>
+  );
+}
+
+function MinusIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M5 12h14" />
+    </svg>
+  );
+}
+
+function PlusIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M12 5v14M5 12h14" />
+    </svg>
   );
 }

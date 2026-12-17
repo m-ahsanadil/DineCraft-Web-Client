@@ -1,9 +1,9 @@
-import Image from "next/image";
 import React from "react";
 
 const ResponseMessage = ({ message }) => {
   return (
     <div
+      role="status"
       style={{
         position: "fixed",
         bottom: 20,
@@ -19,12 +19,20 @@ const ResponseMessage = ({ message }) => {
       }}
       className="w-64 md:w-80 lg:w-96"
     >
-      <Image
+      <svg
+        aria-hidden="true"
         width="30"
         height="30"
-        src="https://img.icons8.com/color/48/verified-account--v1.png"
-        alt="verified-account--v1"
-      />
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#166534"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M8 12.5l2.5 2.5L16 9.5" />
+      </svg>
       <span
         className="text-sm md:text-lg lg:text-xl"
         style={{ marginLeft: "10px", fontWeight: "500" }}
