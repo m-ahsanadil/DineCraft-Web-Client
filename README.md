@@ -59,7 +59,8 @@ dependencies).
 `seed/images` holds a licensed photo for each dish (see `CREDITS.md`).
 These files are not part of the site. `npm run seed:demo` uploads the
 photos through the API's admin upload route (so they land in the shop's
-Cloudinary account, which the API is configured for) and creates the
+image store, Vercel Blob or Cloudinary, whichever the API is configured
+for) and creates the
 categories and items that do not exist yet; existing names are skipped,
 so it is safe to run again.
 
@@ -86,9 +87,12 @@ All variables are read at build time (`NEXT_PUBLIC_*`); see `.env.example`.
   `https://<your-api-host>/api/v1`. Defaults to `http://localhost:4000/api/v1`
   for development; **every deployment must set it** to the new API URL.
   The API must list this site's origin in its `CORS_ORIGIN`.
-- `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`: menu images are shown only from
-  `https://res.cloudinary.com/<cloud name>/image/upload/...`. Any other image
-  URL, or an image that fails to load, shows a placeholder.
+- `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` (optional): menu images are shown only
+  from a public Vercel Blob store's `dinecraft/` folder
+  (`https://<store id>.public.blob.vercel-storage.com/dinecraft/...`, no
+  variable needed; the API accepts only its own store) and, when this is set,
+  from `https://res.cloudinary.com/<cloud name>/image/upload/...`. Any other
+  image URL, or an image that fails to load, shows a placeholder.
 - `NEXT_PUBLIC_DELIVERY_FEE`: fee shown before ordering (default 150). The
   API decides the real fee and total.
 
@@ -149,7 +153,7 @@ Only transform and opacity animate. Entrances are CSS-only, so content is
 visible without scripts. With `prefers-reduced-motion: reduce` every
 duration drops to near zero and loops stop.
 
-**Images:** menu photos come from the API (Cloudinary). Without an allowed
+**Images:** menu photos come from the API (Vercel Blob or Cloudinary). Without an allowed
 image the card shows a designed placeholder. The home hero uses a licensed
 photo from `public/images`; icons are self-made SVG. Every photo is listed
 with its source, photographer and licence in `CREDITS.md`.

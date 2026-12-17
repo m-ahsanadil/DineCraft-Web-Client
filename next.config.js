@@ -1,8 +1,9 @@
 /** @type {import('next').NextConfig} */
 
 // Menu images may only come from this shop's Cloudinary folder
-// (NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME, read at build time). Without a valid
-// cloud name no remote image is allowed and the site shows placeholders.
+// (NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME, read at build time) or from the
+// "dinecraft/" folder of a public Vercel Blob store (the API accepts only its
+// own store's URLs). Anything else shows a placeholder in the site.
 const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 const hasCloudName =
   typeof cloudName === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(cloudName);
@@ -46,15 +47,23 @@ module.exports = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   images: {
-    remotePatterns: hasCloudName
-      ? [
-          {
-            protocol: "https",
-            hostname: "res.cloudinary.com",
-            port: "",
-            pathname: `/${cloudName}/image/upload/**`,
-          },
-        ]
-      : [],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.public.blob.vercel-storage.com",
+        port: "",
+        pathname: "/dinecraft/**",
+      },
+      ...(hasCloudName
+        ? [
+            {
+              protocol: "https",
+              hostname: "res.cloudinary.com",
+              port: "",
+              pathname: `/${cloudName}/image/upload/**`,
+            },
+          ]
+        : []),
+    ],
   },
 };

@@ -2,8 +2,8 @@
 // Seeds the demo menu (seed/menu.json) with the photos in seed/images.
 //
 // Photos are uploaded through the API's admin upload route (POST
-// /upload/image), so they land in the shop's Cloudinary account and the
-// Cloudinary keys stay on the API. Categories and items that already exist
+// /upload/image), so they land in the shop's image store (Vercel Blob or
+// Cloudinary) and the store's keys stay on the API. Categories and items that already exist
 // (same name, any case) are left alone, so running it twice is safe.
 //
 // Dry run by default: it only reads the menu and checks the photos and the
