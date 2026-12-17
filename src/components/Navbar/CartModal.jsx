@@ -8,8 +8,8 @@ import {
   increaseQuantity,
   decreaseQuantity,
   deleteCartItem,
-  calculateTotalAmount,
   selectTotalAmountItems,
+  MAX_QUANTITY,
 } from "@/src/redux/slices/cartSlice";
 import { useRouter } from "next/navigation";
 import { OrderContext } from "./cartContext";
@@ -38,17 +38,18 @@ export default function CartModal({ isCartOpen, closeCart }) {
 
   const handleDecrease = (itemId) => {
     dispatch(decreaseQuantity(itemId));
-    dispatch(calculateTotalAmount());
   };
 
   const handleIncrease = (itemId) => {
     dispatch(increaseQuantity(itemId));
-    dispatch(calculateTotalAmount());
   };
 
+  // The confirm dialog lives here, not in the reducer; cancelling changes
+  // nothing.
   const handleDelete = (itemId) => {
-    dispatch(deleteCartItem(itemId));
-    dispatch(calculateTotalAmount());
+    if (window.confirm("Remove this item from your cart?")) {
+      dispatch(deleteCartItem(itemId));
+    }
   };
 
   useEffect(() => {
@@ -132,29 +133,13 @@ export default function CartModal({ isCartOpen, closeCart }) {
                                 type="button"
                                 aria-label={`One more ${item.name}`}
                                 onClick={() => handleIncrease(item._id)}
+                                disabled={item.quantity >= MAX_QUANTITY}
                                 className="rounded-full bg-gray-100 p-[6px] cursor-pointer hover:bg-red-600 hover:text-white"
                               >
                                 <PlusIcon />
                               </button>
                             </div>
                           </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="items name and desc price mb-8 mt-4 text-sm font-light">
-                      <div className="">
-                        <div className="flex justify-between">
-                          <div className="name">+ Kabab Popper</div>
-                          <div className="price">Rs. 200</div>
-                        </div>
-                        <div className="flex justify-between">
-                          <div className="name">+ Arizona Cream</div>
-                          <div className="price">-</div>
-                        </div>
-                        <div className="flex justify-between">
-                          <div className="name">+ Coke</div>
-                          <div className="price">-</div>
                         </div>
                       </div>
                     </div>

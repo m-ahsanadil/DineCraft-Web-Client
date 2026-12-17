@@ -8,22 +8,20 @@ import { Loader } from "../Customization";
 export default function ItemList() {
   const dispatch = useDispatch();
   const [searchItem, setSearchItem] = useState("");
-  const items = useSelector((state) => state.items);
-  const itemsArray = Object.values(items)
-    .flat()
-    .filter((item) => item && typeof item === "object");
-  const [loading, setLoading] = useState(true);
+  const { items, loading, error } = useSelector((state) => state.items);
+  const itemsArray = Array.isArray(items)
+    ? items.filter((item) => item && typeof item === "object")
+    : [];
 
   // search your favourite pizza
   const filteredItems = itemsArray.filter((itemSearch) => {
-    const itemName = itemSearch.name.toLowerCase();
+    const itemName = String(itemSearch.name ?? "").toLowerCase();
     return itemName.startsWith(searchItem.toLowerCase());
   });
 
   useEffect(() => {
     dispatch(fetchItems());
-    setLoading(false);
-  }, []);
+  }, [dispatch]);
 
   // Future Implementation
   const categories = [
@@ -47,6 +45,10 @@ export default function ItemList() {
           {/* pizza item cart selection */}
           {loading ? (
             <Loader />
+          ) : error ? (
+            <p role="alert" className="mt-7 text-center font-bold text-red-700">
+              The menu could not be loaded. Please try again later.
+            </p>
           ) : (
             <div className="grid place-items-center grid-cols-2 gap-3 md:gap-12 lg:grid-cols-3 lg:gap-14 lg:pb-48 max-w-full mt-7">
               {filteredItems.map((item) => (

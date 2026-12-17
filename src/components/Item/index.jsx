@@ -2,12 +2,7 @@
 import { React, useState } from "react";
 import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  addToCart,
-  selectCartItems,
-  calculateTotalAmount,
-  increaseQuantity,
-} from "@/src/redux/slices/cartSlice";
+import { addToCart, selectCartItems } from "@/src/redux/slices/cartSlice";
 import ResponseMessage from "../Customization/responseMessage";
 import SafeImage from "../Customization/SafeImage";
 
@@ -18,8 +13,6 @@ export default function Item({ item }) {
 
   const handleAddToCart = (item) => {
     dispatch(addToCart(item));
-    dispatch(increaseQuantity());
-    dispatch(calculateTotalAmount());
   };
 
   const handleShowMessage = () => {
@@ -84,8 +77,9 @@ export default function Item({ item }) {
               </p>
               <p className="text-green-700">Rs.{item.price}</p>
             </div>
-            <div
-              className="addcart cursor-pointer flex justify-center items-center mx-auto bg-red-600 rounded-md py-1 lg:py-2"
+            <button
+              type="button"
+              className="addcart w-full cursor-pointer flex justify-center items-center mx-auto bg-red-600 rounded-md py-1 lg:py-2"
               onClick={() => {
                 handleAddToCart(item);
                 handleShowMessage();
@@ -94,14 +88,14 @@ export default function Item({ item }) {
               <div className="relative  h-4 w-4 mr-1 md:w-5 md:h-5 lg:w-6">
                 <Image
                   src="/assets/cart.png"
-                  alt="cart icon"
+                  alt=""
                   layout="fill"
                   sizes="(max-width: 768px) 100vw, 100vw"
                   className=""
                 />
               </div>
-              <button className="text-white">Add to Cart</button>
-            </div>
+              <span className="text-white">Add to Cart</span>
+            </button>
           </div>
         </div>
       </article>
