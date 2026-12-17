@@ -12,6 +12,3 @@ export const getItems = `${BASE_URI}/item`;
 
 // 3. Categories
 export const getCategories = `${BASE_URI}/categories`;
-
-// 4. Customers
-export const createCustomer = `${BASE_URI}/orders/customer`;

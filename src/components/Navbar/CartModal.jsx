@@ -1,5 +1,5 @@
 "use client";
-import { React, useEffect, useContext } from "react";
+import { React, useEffect } from "react";
 import { CloseButton, SafeImage } from "../Customization";
 import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
@@ -12,14 +12,12 @@ import {
   MAX_QUANTITY,
 } from "@/src/redux/slices/cartSlice";
 import { useRouter } from "next/navigation";
-import { OrderContext } from "./cartContext";
 
 export default function CartModal({ isCartOpen, closeCart }) {
   const dispatch = useDispatch();
   const cartItem = useSelector(selectCartItems);
   const totalAmountItems = useSelector(selectTotalAmountItems);
   const grandTotal = totalAmountItems;
-  const { setOrderData } = useContext(OrderContext);
   const router = useRouter();
   const handleClick = () => {
     router.push("customercheckout");
@@ -51,14 +49,6 @@ export default function CartModal({ isCartOpen, closeCart }) {
       dispatch(deleteCartItem(itemId));
     }
   };
-
-  useEffect(() => {
-    const updatedOrderData = cartItem.map((item) => ({
-      itemId: item._id,
-      quantity: item.quantity,
-    }));
-    setOrderData({ items: updatedOrderData });
-  }, [cartItem]);
 
   return (
     <>

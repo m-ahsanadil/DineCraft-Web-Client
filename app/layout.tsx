@@ -1,4 +1,3 @@
-import { OrderProvider } from "@/src/components/Navbar/cartContext";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
@@ -18,7 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <OrderProvider>{children}</OrderProvider>
+        {children}
       </body>
     </html>
   );
